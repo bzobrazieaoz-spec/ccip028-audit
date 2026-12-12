@@ -84,3 +84,15 @@ refund on a partial fill below the rung minimum, `mia-rung-dispatch` ownership, 
 conservation over a partial fill, full sell-out with closed-round claims, a late claim
 after a new round opened, and a deposit after a partial fill. The full rung suite is
 16 files / 22 tests green.
+
+
+## History: why the invariant went stale (branch `3d5dd24874`)
+
+| Date (UTC) | Commit | What changed |
+|---|---|---|
+| 2026-12-07 22:27 | `16377d7f` | `tests/fuzz/book/build.py` written (rebinds the mining treasury only) |
+| 2026-12-11 04:24 | `8ec2893f` | last edit to `tests/fuzz/book/invariants.clar` — still "the mining treasury" wording |
+| **2026-12-12 16:18** | **`3d5dd248`** | **`fix(ccd015): recall STX to the rewards treasury`** — the contract's recall target moved |
+
+The recall target moved one day after the last edit of the invariant, and neither the invariant nor
+`build.py` was updated in that commit, so the repository's default fuzz command has been red since.

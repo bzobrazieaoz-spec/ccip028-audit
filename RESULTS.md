@@ -11,6 +11,7 @@ and run with `vitest run --project rungs`.
 
 | File | Scenario | Result |
 |---|---|---|
+| `mia-rung-audit-claimrescale.test.ts` | claims taken between four rescales | each claim paid once, MIA conserved exactly, STX out never above the fills |
 | `mia-rung-audit-dust.test.ts` | partial fill leaving less than `RUNG_MIN_DEPOSIT` on the book | leftover refunded exactly (5,000 MIA), MIA/STX conserve |
 | `mia-rung-audit-dustloop.test.ts` | five dust refunds stacked in sequence | each round refunds only its dust; holders + rung + book equal current supply |
 | `mia-rung-audit-dispatch.test.ts` | deposit routed through `mia-rung-dispatch` | the position belongs to the caller (`tx-sender` is the original sender), not the dispatcher |
